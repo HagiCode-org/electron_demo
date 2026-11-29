@@ -48,14 +48,22 @@ switch ($Action) {
             if ($LASTEXITCODE -ne 0) { throw 'package failed' }
         } finally { Pop-Location }
 
-        $args = @('build', (Join-Path $root 'tools\spawn-probe'), '-c', 'Release', '-o', $probeOut)
-        if ($LibsRoot) { $args += "-p:HagiCodeLibsRoot=$LibsRoot" }
-        dotnet @args
+        $dotnetArgs = @('build', (Join-Path $root 'tools\spawn-probe'), '-c', 'Release', '-o', $probeOut)
+        if ($LibsRoot) { $dotnetArgs += "-p:HagiCodeLibsRoot=$LibsRoot" }
+        dotnet @dotnetArgs
         if ($LASTEXITCODE -ne 0) { throw 'probe build failed' }
 
         $packaged = Get-ChildItem (Join-Path $root 'out') -Directory -Filter '*win32-x64*' | Select-Object -First 1
         if (-not $packaged) { throw 'no packaged win32-x64 output under out\' }
-        if (Test-Path $layout) { Remove-Item $layout -Recurse -Force }
+        if (Test-Path -LiteralPath $layout) {
+            # Recursive delete only inside the work directory.
+            $layoutFull = [IO.Path]::GetFullPath($layout)
+            $workFull = [IO.Path]::GetFullPath($WorkDir).TrimEnd('\') + '\'
+            if (-not $layoutFull.StartsWith($workFull, [StringComparison]::OrdinalIgnoreCase)) {
+                throw "refusing to delete '${layoutFull}': it is outside '${workFull}'"
+            }
+            Remove-Item -LiteralPath $layoutFull -Recurse -Force
+        }
         New-Item -ItemType Directory -Path $layout | Out-Null
         Copy-Item $packaged.FullName (Join-Path $layout 'app') -Recurse
         Copy-Item (Join-Path $root '.cache\msix\Package.appxmanifest') (Join-Path $layout 'AppxManifest.xml')
