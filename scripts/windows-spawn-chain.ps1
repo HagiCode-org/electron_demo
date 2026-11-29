@@ -135,7 +135,7 @@ switch ($Action) {
             $fgPid = [uint32]0
             [void][Win.Fg]::GetWindowThreadProcessId([Win.Fg]::GetForegroundWindow(), [ref]$fgPid)
             $fg = Get-Process -Id $fgPid -ErrorAction SilentlyContinue
-            Set-Content (Join-Path $chainDir "foreground-$Mode.txt") ("foreground process: " + $(if ($fg) { $fg.ProcessName } else { 'none' }))
+            Set-Content -Path (Join-Path $chainDir "foreground-$Mode.txt") -Value ("foreground process: " + $(if ($fg) { $fg.ProcessName } else { 'none' })) -Encoding ascii
         }
 
         $deadline = (Get-Date).AddMinutes(10)
