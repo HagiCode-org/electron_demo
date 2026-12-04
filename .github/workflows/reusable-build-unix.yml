@@ -63,30 +63,31 @@ jobs:
             runs_on: ubuntu-latest
             command: pnpm run build:linux:zip
             artifact_path: pkg/*.zip
-          - id: mac-x64-dmg
-            name: macOS x64 DMG
-            platform: mac
-            runs_on: macos-15-intel
-            command: pnpm run build:mac:x64:dmg
-            artifact_path: pkg/*.dmg
-          - id: mac-x64-zip
-            name: macOS x64 ZIP
-            platform: mac
-            runs_on: macos-15-intel
-            command: pnpm run build:mac:x64:zip
-            artifact_path: pkg/*.zip
-          - id: mac-arm64-dmg
-            name: macOS arm64 DMG
-            platform: mac
-            runs_on: macos-14
-            command: pnpm run build:mac:arm64:dmg
-            artifact_path: pkg/*.dmg
-          - id: mac-arm64-zip
-            name: macOS arm64 ZIP
-            platform: mac
-            runs_on: macos-14
-            command: pnpm run build:mac:arm64:zip
-            artifact_path: pkg/*.zip
+          # PAUSED (macOS): the entries below are disabled for now. Uncomment to re-enable.
+          # - id: mac-x64-dmg
+          #   name: macOS x64 DMG
+          #   platform: mac
+          #   runs_on: macos-15-intel
+          #   command: pnpm run build:mac:x64:dmg
+          #   artifact_path: pkg/*.dmg
+          # - id: mac-x64-zip
+          #   name: macOS x64 ZIP
+          #   platform: mac
+          #   runs_on: macos-15-intel
+          #   command: pnpm run build:mac:x64:zip
+          #   artifact_path: pkg/*.zip
+          # - id: mac-arm64-dmg
+          #   name: macOS arm64 DMG
+          #   platform: mac
+          #   runs_on: macos-14
+          #   command: pnpm run build:mac:arm64:dmg
+          #   artifact_path: pkg/*.dmg
+          # - id: mac-arm64-zip
+          #   name: macOS arm64 ZIP
+          #   platform: mac
+          #   runs_on: macos-14
+          #   command: pnpm run build:mac:arm64:zip
+          #   artifact_path: pkg/*.zip
 
     steps:
       - name: Checkout code
