@@ -28,8 +28,7 @@ body {
   min-height: 100vh;
   color: var(--text);
   background:
-    radial-gradient(circle at top left, rgba(240, 183, 92, 0.18), transparent 24%),
-    radial-gradient(circle at 88% 10%, rgba(81, 210, 200, 0.14), transparent 18%),
+    radial-gradient(circle at top left, rgba(240, 183, 92, 0.18), transparent 24%), radial-gradient(circle at 88% 10%, rgba(81, 210, 200, 0.14), transparent 18%),
     linear-gradient(135deg, #081012 0%, #0d1518 42%, #171818 100%);
 }
 
@@ -308,7 +307,7 @@ pre {
   gap: 10px;
 }
 
-.toggle-item input[type='checkbox'] {
+.toggle-item input[type="checkbox"] {
   width: 18px;
   height: 18px;
 }
@@ -328,7 +327,10 @@ pre {
   padding: 0 18px;
   border-radius: 999px;
   border: 1px solid transparent;
-  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
 }
 
 .primary-button {
