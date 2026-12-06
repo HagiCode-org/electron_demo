@@ -12,7 +12,7 @@ The goal is not to carry business logic, but to preserve the core engineering st
 - Installable packages build and run on each platform:
   - Linux: `AppImage`, `deb`, `rpm`, `tar.gz`, `zip`
   - Windows: `portable`, `nsis`, `msix`
-  - macOS: `dmg`, `zip`
+  - macOS: `dmg`, `zip` (the macOS build entries are paused, commented out in `.github/workflows/reusable-build-unix.yml`)
 - Local `pm2`, `dotnet` and `node` are visible to the app and `pm2` actions work (see the validation page below).
 - Process launch timing on Windows (see spawn chain measurement below).
 

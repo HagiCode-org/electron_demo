@@ -44,6 +44,8 @@ CI uses Node.js 24. Platform builds (`build:linux`, `build:win`, `build:mac:*`) 
 - Treat this repo as a CI validation lane, not a feature-development target.
 - If build or packaging behavior changes, ensure the corresponding GitHub Actions workflows still pass.
 - CI installs use `pnpm install --frozen-lockfile`; use `pnpm install` for local iteration.
+- The macOS build entries in `.github/workflows/reusable-build-unix.yml` are paused (commented out); do not assume macOS CI coverage.
+- `.gitea/workflows/sync-main.yml` (on the NAS Gitea) keeps GitHub's `main` following the NAS `main`, fast-forward only. Commit and push to `origin` (the NAS); do not push to GitHub yourself.
 
 ## References
 
