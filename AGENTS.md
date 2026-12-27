@@ -24,6 +24,8 @@ pnpm run build:linux:dir     # Linux package-only self-check used by PR checks
 pnpm run check:registry      # registry neutrality; run by PR checks too
 ```
 
+Packaging is heavy: run it as `hagi --base-url http://127.0.0.1:39170 agent resource run electron-package -- pnpm run build:linux`. `--base-url` puts sessions from every HagiCode backend in one queue; keep it.
+
 CI uses Node.js 24. Platform builds (`build:linux`, `build:win`, `build:mac:*`) package through Electron Forge via `scripts/run-electron-forge.js`.
 
 ## Key Paths

@@ -7,7 +7,7 @@ import type { DemoAppInfo, DemoEnvironmentRequest, DemoPlatformId, ExternalOpenR
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const DEV_RENDERER_HOST = "127.0.0.1"
-const DEV_RENDERER_PORT = 36598
+const DEV_RENDERER_PORT = 36612
 const DEV_RENDERER_URL = `http://${DEV_RENDERER_HOST}:${DEV_RENDERER_PORT}`
 
 let mainWindow: BrowserWindow | null = null

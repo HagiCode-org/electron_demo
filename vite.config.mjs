@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url"
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const DEV_SERVER_HOST = "127.0.0.1"
-const DEV_SERVER_PORT = 36598
+const DEV_SERVER_PORT = 36612
 
 export default defineConfig({
   fmt: { semi: false, printWidth: 200, ignorePatterns: ["**/*.md", "**/*.json", "**/*.toml", "**/*.jsonc", "**/*.html", "**/*.yaml", "**/*.yml", "pnpm-lock.yaml"] },
