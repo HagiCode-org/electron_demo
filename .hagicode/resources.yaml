@@ -4,6 +4,9 @@ resources:
   # electron-forge packaging. One packaging run per checkout (they share the output folder). The memory comes out of the host's pool,
   # which limits packaging across repositories. The amount is an estimate: history replaces it after a few runs.
   electron-package:
+    displayName: "electron_demo 打包"
+    description: "electron_demo 的 Electron 打包；同一检出共用输出目录，一次只跑一个。"
+    tags: ["electron", "打包"]
     type: exclusive
     scope: directory
     request:
