@@ -8,3 +8,14 @@ pkg
 
 # Local deja session-rule export (auto-extracted from agent sessions; not committed)
 .deja/
+
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+__MACOSX/
